@@ -363,6 +363,55 @@ a {
   background: var(--surface);
 }
 
+.share-access {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.share-access .share-note {
+  flex: 1 1 240px;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--hero-border);
+  border-radius: 10px;
+  background: var(--hero-bg);
+  color: var(--text);
+  font: 600 0.78rem var(--font-body);
+  cursor: pointer;
+}
+
+.share-action:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.share-secondary {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.share-frame[hidden] {
+  display: none;
+}
+
 .share-note {
   font-size: 0.8rem;
   line-height: 1.5;
@@ -382,6 +431,7 @@ a {
 
 .tile:focus-visible,
 .share-note a:focus-visible,
+.share-action:focus-visible,
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
