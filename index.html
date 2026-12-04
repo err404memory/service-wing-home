@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Give+You+Glory&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=share-overview-1">
+  <link rel="stylesheet" href="style.css?v=share-overview-2">
 </head>
 <body>
 
@@ -89,13 +89,20 @@
           </div>
           <span class="private-badge"><span aria-hidden="true"></span> Tailnet only</span>
         </div>
-        <iframe
+        <div class="share-access">
+          <p class="share-note">Connect to Tailscale to view the live catalog and approved visitors. Your browser may ask for local network access.</p>
+          <div class="share-actions">
+            <button id="share-toggle" class="share-action" type="button" aria-controls="share-frame" aria-expanded="false">Show live overview</button>
+            <a class="share-action share-secondary" href="https://nova.squirrel-fir.ts.net:8460/" target="_blank" rel="noopener noreferrer">Open private overview <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <iframe id="share-frame"
           title="Share overview"
-          src="https://nova.squirrel-fir.ts.net:8460/"
+          data-src="https://nova.squirrel-fir.ts.net:8460/"
           loading="eager"
           referrerpolicy="no-referrer"
-          class="share-frame"></iframe>
-        <p class="share-note">The live overview is available on your Tailscale devices. <a href="https://share.ghostyashes.com/">Open Share portal <span aria-hidden="true">↗</span></a></p>
+          class="share-frame" hidden></iframe>
+        <p class="share-note">For downloads and account management, <a href="https://share.ghostyashes.com/">open Share <span aria-hidden="true">↗</span></a>.</p>
       </section>
 
       <section class="bento bento-secondary" aria-label="Coming soon">
@@ -134,6 +141,6 @@
 
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=share-overview-2"></script>
 </body>
 </html>
