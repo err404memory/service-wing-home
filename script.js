@@ -57,3 +57,94 @@ if (shareToggle && shareFrame) {
       });
   }
 }
+
+
+// Public link checks are intentionally on demand, credential-free and
+// browser-local. An opaque response confirms only an HTTP response, not
+// application health; network errors can also be browser security blocks.
+const searchInput = document.getElementById('service-search');
+const serviceCards = Array.from(document.querySelectorAll('[data-service-card]'));
+const serviceGroups = Array.from(document.querySelectorAll('.service-group'));
+const checkLinks = document.getElementById('check-links');
+const statusSummary = document.getElementById('status-summary');
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    serviceCards.forEach(card => {
+      card.hidden = !card.dataset.keywords.toLowerCase().includes(query);
+    });
+    serviceGroups.forEach(group => {
+      group.hidden = !group.querySelector('[data-service-card]:not([hidden])');
+    });
+  });
+}
+
+function setServiceStatus(card, state, text) {
+  const badge = card.querySelector('.service-status');
+  badge.dataset.state = state;
+  badge.querySelector('.status-text').textContent = text;
+}
+
+async function probeService(url, mode) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6500);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      mode,
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'manual',
+      referrerPolicy: 'no-referrer',
+      signal: controller.signal
+    });
+    // Health checks inspect headers only, not document contents.
+    if (response.body) await response.body.cancel().catch(() => {});
+    return response;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function checkService(card) {
+  const url = card.dataset.healthUrl;
+  setServiceStatus(card, 'checking', 'Checking…');
+  try {
+    const response = await probeService(url, 'cors');
+    if (response.type === 'opaqueredirect') setServiceStatus(card, 'uncertain', 'Redirect · unverified');
+    else if (response.ok) setServiceStatus(card, 'ok', 'Responding');
+    else if ([401, 403].includes(response.status)) setServiceStatus(card, 'protected', 'Protected');
+    else setServiceStatus(card, 'error', 'HTTP ' + response.status);
+  } catch {
+    try {
+      await probeService(url, 'no-cors');
+      setServiceStatus(card, 'uncertain', 'Response · unverified');
+    } catch {
+      setServiceStatus(card, 'uncertain', 'Could not reach');
+    }
+  }
+}
+
+if (checkLinks && statusSummary) {
+  checkLinks.addEventListener('click', async () => {
+    const links = serviceCards.filter(card => card.dataset.healthUrl);
+    let remaining = links.slice();
+    let completed = 0;
+    checkLinks.disabled = true;
+    statusSummary.textContent = 'Checking ' + links.length + ' public links…';
+    try {
+      await Promise.all(Array.from({length: Math.min(4, links.length)}, async () => {
+        while (remaining.length) {
+          const card = remaining.shift();
+          await checkService(card);
+          completed++;
+          statusSummary.textContent = 'Checked ' + completed + ' of ' + links.length + ' links…';
+        }
+      }));
+    } finally {
+      checkLinks.disabled = false;
+      statusSummary.textContent = 'Last checked ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + '. Unverified results may be blocked by browser or authentication rules.';
+    }
+  });
+}

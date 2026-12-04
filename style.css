@@ -488,3 +488,162 @@ a {
     height: 420px;
   }
 }
+
+
+/* Service directory: compact, grouped launch cards */
+html { scroll-behavior: smooth; }
+
+.category:hover, .category:focus-visible {
+  color: var(--text);
+}
+
+.directory-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.directory-controls .section-heading h2 {
+  font-size: 1.85rem;
+}
+
+.directory-control-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+#service-search {
+  flex: 1 1 200px;
+  max-width: 340px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--text);
+  background: var(--surface);
+  font: 0.92rem var(--font-body);
+}
+
+#service-search:focus-visible,
+.service-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.directory-control-row .share-note { flex: 1 1 240px; }
+#check-links:disabled { opacity: 0.65; cursor: wait; }
+.service-group { min-width: 0; scroll-margin-top: 1.5rem; }
+.service-group[hidden], [data-service-card][hidden] { display: none; }
+
+.group-title {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin: 0 0 0.8rem;
+  font: 600 1.1rem var(--font-display);
+}
+.group-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 3px;
+  background: var(--group-color);
+}
+
+.pinned-grid { grid-auto-rows: 170px; }
+.pinned-grid .tile-hero, .pinned-grid .tile-tall { grid-row: span 1; }
+.pinned-grid .tile-body .service-status { margin-top: 0.5rem; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 0.75rem;
+}
+.service-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem;
+  min-height: 114px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--group-color);
+  border-radius: 13px;
+  background: var(--surface);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+a.service-card:hover {
+  border-color: var(--group-color);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+.service-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.service-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 600 1.05rem var(--font-display);
+}
+.external-arrow { color: var(--text-dim); font-size: 0.95rem; }
+.service-description {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  font: 0.66rem var(--font-mono);
+  line-height: 1.35;
+  padding: 0.28rem 0.46rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  max-width: 100%;
+}
+.service-card .service-status { margin-top: auto; }
+.status-dot {
+  display: inline-block;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.service-status[data-state="ok"] { color: #60c9bf; }
+.service-status[data-state="protected"] { color: #bdadff; }
+.service-status[data-state="error"] { color: #ef8fa9; }
+.service-status[data-state="uncertain"] { color: #c5b6e9; }
+.service-status[data-state="checking"] { color: var(--accent); }
+:root[data-theme="light"] .service-status[data-state="ok"] { color: #197b6d; }
+:root[data-theme="light"] .service-status[data-state="protected"] { color: #694ab3; }
+:root[data-theme="light"] .service-status[data-state="error"] { color: #a83154; }
+:root[data-theme="light"] .service-status[data-state="uncertain"] { color: #72549e; }
+.service-unlinked { border-style: dashed; border-top: 1px dashed var(--border); opacity: 0.72; }
+.directory-footer { border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+@media (min-width: 1101px) {
+  .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+@media (max-width: 560px) {
+  .pinned-grid { grid-auto-rows: 145px; }
+  .service-grid { grid-template-columns: 1fr; }
+  #service-search { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
