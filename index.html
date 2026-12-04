@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Give+You+Glory&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=share-overview-2">
+  <link rel="stylesheet" href="style.css?v=service-directory-1">
 </head>
 <body>
 
@@ -26,62 +26,67 @@
         <p class="tagline">Command deck for everything self-hosted.</p>
       </div>
 
-      <nav class="category-rail">
-        <div class="category" style="--cat-color: var(--accent);">
-          <span class="category-dot"></span>
-          <span class="category-name">Dev &amp; Automation</span>
-        </div>
-        <div class="category" style="--cat-color: #4dd6c0;">
-          <span class="category-dot"></span>
-          <span class="category-name">Notes &amp; Knowledge</span>
-        </div>
-        <div class="category" style="--cat-color: #b5a0ff;">
-          <span class="category-dot"></span>
-          <span class="category-name">Sharing &amp; Releases</span>
-        </div>
-        <div class="category" style="--cat-color: #ff9c6b;">
-          <span class="category-dot"></span>
-          <span class="category-name">Finance</span>
-        </div>
+      <nav class="category-rail" aria-label="Service sections">
+        <a class="category" href="#pinned" style="--cat-color:var(--accent)"><span class="category-dot"></span><span class="category-name">Quick access</span></a>
+        <a class="category" href="#sharing" style="--cat-color:#b5a0ff"><span class="category-dot"></span><span class="category-name">Sharing &amp; Releases</span></a>
+        <a class="category" href="#dev" style="--cat-color:#7c8cff"><span class="category-dot"></span><span class="category-name">Development &amp; automation</span></a>
+        <a class="category" href="#notes" style="--cat-color:#4dd6c0"><span class="category-dot"></span><span class="category-name">Notes &amp; documentation</span></a>
+        <a class="category" href="#ai" style="--cat-color:#c1a2ff"><span class="category-dot"></span><span class="category-name">AI &amp; local models</span></a>
+        <a class="category" href="#files" style="--cat-color:#68c5f5"><span class="category-dot"></span><span class="category-name">Files &amp; storage</span></a>
+        <a class="category" href="#finance" style="--cat-color:#e2b4ff"><span class="category-dot"></span><span class="category-name">Finance</span></a>
+        <a class="category" href="#utilities" style="--cat-color:#a3b1e8"><span class="category-dot"></span><span class="category-name">Utilities &amp; other apps</span></a>
       </nav>
 
       <p class="sidebar-footer">err404memory &middot; deployed from <code>main</code></p>
     </aside>
 
     <main class="dashboard" aria-label="Service Wing dashboard">
-      <!-- Quick access: active services retain their original priority. -->
-      <section class="bento" aria-label="Active services">
+      <section class="directory-controls" aria-label="Service tools">
+        <div class="section-heading">
+          <div><p class="eyebrow">// service directory</p><h2>Every service, one place</h2></div>
+          <button id="check-links" class="share-action" type="button">Check public links <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="directory-control-row">
+          <label for="service-search" class="sr-only">Find a service</label>
+          <input id="service-search" type="search" placeholder="Find a service…" autocomplete="off">
+          <p id="status-summary" class="share-note" aria-live="polite">Link checks run on demand from your browser. A response is not necessarily a healthy application.</p>
+        </div>
+      </section>
+      <section class="service-group" id="pinned" aria-labelledby="pinned-heading">
+        <h2 class="group-title" id="pinned-heading"><span class="group-dot" style="--group-color:var(--accent)"></span>Quick access</h2>
+        <div class="bento pinned-grid" aria-label="Pinned services">
 
-      <a class="tile tile-hero" href="https://n8n.err404memory.com">
+      <a class="tile tile-hero" data-service-card data-keywords="n8n workflow automation" data-health-url="https://n8n.err404memory.com/" href="https://n8n.err404memory.com/">
         <div class="tile-top">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--accent)" stroke-width="1.5"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.8 6.8M7.3 13 16.8 17.2"/></svg>
           <span class="tile-annotation">most used</span>
         </div>
         <div class="tile-body">
           <div class="tile-name">n8n</div>
-          <div class="tile-desc">Workflow automation</div>
+          <div class="tile-desc">Workflow automation</div><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span>
         </div>
       </a>
 
-      <a class="tile tile-tall" href="https://git.err404memory.com">
+      <a class="tile tile-tall" data-service-card data-keywords="Forgejo git development" data-health-url="https://git.err404memory.com/" href="https://git.err404memory.com/">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 8v8M6 12c0-3.3 2.7-6 6-6h4"/></svg>
         <div class="tile-body">
           <div class="tile-name">Forgejo</div>
-          <div class="tile-desc">Git, self-forged</div>
+          <div class="tile-desc">Git, self-forged</div><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span>
         </div>
       </a>
 
-      <a class="tile tile-tall" href="https://affine.err404memory.com">
+      <a class="tile tile-tall" data-service-card data-keywords="AFFiNE docs blocks" data-health-url="https://affine.err404memory.com/" href="https://affine.err404memory.com/">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
         <div class="tile-body">
           <div class="tile-name">AFFiNE</div>
-          <div class="tile-desc">Docs &amp; blocks</div>
+          <div class="tile-desc">Docs &amp; blocks</div><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span>
         </div>
       </a>
 
+        </div>
       </section>
 
-      <section class="share-panel" aria-labelledby="share-heading">
+      <section class="share-panel" id="sharing" aria-labelledby="share-heading">
         <div class="section-heading">
           <div>
             <p class="eyebrow">// sharing &amp; releases</p>
@@ -105,42 +110,64 @@
         <p class="share-note">For downloads and account management, <a href="https://share.ghostyashes.com/">open Share <span aria-hidden="true">↗</span></a>.</p>
       </section>
 
-      <section class="bento bento-secondary" aria-label="Coming soon">
-
-      <a class="tile tile-stub" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l4 6h-2.5l3.5 5h-3v4h-4v-4h-3l3.5-5H8z"/></svg>
-        <div class="tile-body">
-          <div class="tile-name">Trilium</div>
+      <section class="service-group" id="dev" aria-labelledby="dev-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#7c8cff"></span><span id="dev-heading">Development &amp; automation</span></h2>
+        <div class="service-grid">
+          <a class="service-card" style="--group-color:#7c8cff" data-service-card data-keywords="MkDocs Project documentation" data-health-url="https://mk.err404memory.com/" href="https://mk.err404memory.com/"><div class="service-card-top"><span class="service-title">MkDocs</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Project documentation</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#7c8cff" data-service-card data-keywords="Manage Management workspace" data-health-url="https://manage.err404memory.com/" href="https://manage.err404memory.com/"><div class="service-card-top"><span class="service-title">Manage</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Management workspace</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
         </div>
-        <span class="tile-annotation">soon</span>
-      </a>
-
-      <a class="tile tile-stub" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>
-        <div class="tile-body">
-          <div class="tile-name">Todozi</div>
-        </div>
-        <span class="tile-annotation">soon</span>
-      </a>
-
-      <a class="tile tile-stub" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 14h2"/></svg>
-        <div class="tile-body">
-          <div class="tile-name">Balance</div>
-        </div>
-        <span class="tile-annotation">soon</span>
-      </a>
-
-      <a class="tile tile-ghost" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
-        <span class="tile-annotation">what's next?</span>
-      </a>
-
       </section>
+      <section class="service-group" id="notes" aria-labelledby="notes-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#4dd6c0"></span><span id="notes-heading">Notes &amp; documentation</span></h2>
+        <div class="service-grid">
+          <div class="service-card service-unlinked" style="--group-color:#4dd6c0" data-service-card data-keywords="Docmost Team knowledge base"><div class="service-card-top"><span class="service-title">Docmost</span></div><p class="service-description">Team knowledge base</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+          <div class="service-card service-unlinked" style="--group-color:#4dd6c0" data-service-card data-keywords="Etherpad Collaborative writing"><div class="service-card-top"><span class="service-title">Etherpad</span></div><p class="service-description">Collaborative writing</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+          <div class="service-card service-unlinked" style="--group-color:#4dd6c0" data-service-card data-keywords="Trilium Personal knowledge base"><div class="service-card-top"><span class="service-title">Trilium</span></div><p class="service-description">Personal knowledge base</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+          <div class="service-card service-unlinked" style="--group-color:#4dd6c0" data-service-card data-keywords="Todozi Task management"><div class="service-card-top"><span class="service-title">Todozi</span></div><p class="service-description">Task management</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+        </div>
+      </section>
+      <section class="service-group" id="ai" aria-labelledby="ai-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#c1a2ff"></span><span id="ai-heading">AI &amp; local models</span></h2>
+        <div class="service-grid">
+          <a class="service-card" style="--group-color:#c1a2ff" data-service-card data-keywords="SillyTavern Character chat" data-health-url="https://st.ghostyashes.com/" href="https://st.ghostyashes.com/"><div class="service-card-top"><span class="service-title">SillyTavern</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Character chat</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#c1a2ff" data-service-card data-keywords="AnythingLLM AI workspace" data-health-url="https://ai.err404memory.com/" href="https://ai.err404memory.com/"><div class="service-card-top"><span class="service-title">AnythingLLM</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">AI workspace</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#c1a2ff" data-service-card data-keywords="KoboldCpp Model inference" data-health-url="https://koboldcpp.apps.err404memory.com/" href="https://koboldcpp.apps.err404memory.com/"><div class="service-card-top"><span class="service-title">KoboldCpp</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Model inference</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#c1a2ff" data-service-card data-keywords="Kobold Host Model service" data-health-url="https://kobold.apps.err404memory.com/" href="https://kobold.apps.err404memory.com/"><div class="service-card-top"><span class="service-title">Kobold Host</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Model service</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <div class="service-card service-unlinked" style="--group-color:#c1a2ff" data-service-card data-keywords="Open WebUI Model chat interface"><div class="service-card-top"><span class="service-title">Open WebUI</span></div><p class="service-description">Model chat interface</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+        </div>
+      </section>
+      <section class="service-group" id="files" aria-labelledby="files-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#68c5f5"></span><span id="files-heading">Files &amp; storage</span></h2>
+        <div class="service-grid">
+          <a class="service-card" style="--group-color:#68c5f5" data-service-card data-keywords="OpenCloud File collaboration" data-health-url="https://cloud.err404memory.com/" href="https://cloud.err404memory.com/"><div class="service-card-top"><span class="service-title">OpenCloud</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">File collaboration</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#68c5f5" data-service-card data-keywords="ownCloud File sync" data-health-url="https://owncloud-kogu17ipvyeomnd7armo3df3.err404memory.com/" href="https://owncloud-kogu17ipvyeomnd7armo3df3.err404memory.com/"><div class="service-card-top"><span class="service-title">ownCloud</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">File sync</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#68c5f5" data-service-card data-keywords="Cloudreve 1 File storage · route 1" data-health-url="https://cloudreve-ee1fjcreoligyo8fq1usghlc.err404memory.com/" href="https://cloudreve-ee1fjcreoligyo8fq1usghlc.err404memory.com/"><div class="service-card-top"><span class="service-title">Cloudreve 1</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">File storage · route 1</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#68c5f5" data-service-card data-keywords="Cloudreve 2 File storage · route 2" data-health-url="https://cloudreve-i6fz2xq8prjboinbzi6zqiqt.err404memory.com/" href="https://cloudreve-i6fz2xq8prjboinbzi6zqiqt.err404memory.com/"><div class="service-card-top"><span class="service-title">Cloudreve 2</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">File storage · route 2</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+        </div>
+      </section>
+      <section class="service-group" id="finance" aria-labelledby="finance-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#e2b4ff"></span><span id="finance-heading">Finance</span></h2>
+        <div class="service-grid">
+          <a class="service-card" style="--group-color:#e2b4ff" data-service-card data-keywords="Firefly III Personal finances" data-health-url="https://books.err404memory.com/" href="https://books.err404memory.com/"><div class="service-card-top"><span class="service-title">Firefly III</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Personal finances</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#e2b4ff" data-service-card data-keywords="Budge Budget planning" data-health-url="https://budge-0xbbdxpgankafgkomeipx8wq.err404memory.com/" href="https://budge-0xbbdxpgankafgkomeipx8wq.err404memory.com/"><div class="service-card-top"><span class="service-title">Budge</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Budget planning</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <div class="service-card service-unlinked" style="--group-color:#e2b4ff" data-service-card data-keywords="Balance Financial overview"><div class="service-card-top"><span class="service-title">Balance</span></div><p class="service-description">Financial overview</p><span class="service-status" data-state="unlinked"><span class="status-dot" aria-hidden="true"></span><span>Address needed</span></span></div>
+        </div>
+      </section>
+      <section class="service-group" id="utilities" aria-labelledby="utilities-heading">
+        <h2 class="group-title"><span class="group-dot" style="--group-color:#a3b1e8"></span><span id="utilities-heading">Utilities &amp; other apps</span></h2>
+        <div class="service-grid">
+          <a class="service-card" style="--group-color:#a3b1e8" data-service-card data-keywords="ntfy Notifications" data-health-url="https://ntfy.err404memory.com/" href="https://ntfy.err404memory.com/"><div class="service-card-top"><span class="service-title">ntfy</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Notifications</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#a3b1e8" data-service-card data-keywords="Life Personal workspace" data-health-url="https://life.err404memory.com/" href="https://life.err404memory.com/"><div class="service-card-top"><span class="service-title">Life</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Personal workspace</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#a3b1e8" data-service-card data-keywords="Dashboard Additional dashboard" data-health-url="https://dashboard-ashes.apps.err404memory.com/" href="https://dashboard-ashes.apps.err404memory.com/"><div class="service-card-top"><span class="service-title">Dashboard</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Additional dashboard</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#a3b1e8" data-service-card data-keywords="Website Chiropractic site" data-health-url="https://chiro.err404memory.com/" href="https://chiro.err404memory.com/"><div class="service-card-top"><span class="service-title">Website</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Chiropractic site</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+          <a class="service-card" style="--group-color:#a3b1e8" data-service-card data-keywords="Homepage Alternate launcher" data-health-url="https://homepage-5nkiu9w5lxmvlo3eoyghopze.err404memory.com/" href="https://homepage-5nkiu9w5lxmvlo3eoyghopze.err404memory.com/"><div class="service-card-top"><span class="service-title">Homepage</span><span class="external-arrow" aria-hidden="true">↗</span></div><p class="service-description">Alternate launcher</p><span class="service-status" data-state="idle"><span class="status-dot" aria-hidden="true"></span><span class="status-text">Not checked</span></span></a>
+        </div>
+      </section>
+      <p class="share-note directory-footer">Private endpoints and credentials are not included in the public directory. Cards without an address are placeholders, not confirmation that an application is offline.</p>
     </main>
 
   </div>
 
-  <script src="script.js?v=share-overview-2"></script>
+  <script src="script.js?v=service-directory-1"></script>
 </body>
 </html>
