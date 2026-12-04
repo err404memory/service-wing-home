@@ -652,3 +652,85 @@ a.service-card:hover {
 @media (min-width: 1101px) {
   .directory-controls > .section-heading { padding-right: 3.75rem; }
 }
+
+
+/* Decorative, locally rendered artwork. No screenshots, iframes or
+   background requests to other services. The art stays behind the text. */
+:root {
+  --art-network: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2224%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2210%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2238%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%2022l22-10M12%2026l22%2010M24%2017v14%22%2F%3E%3C%2Fsvg%3E");
+  --art-branch: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%229%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2239%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M13%2013v22M13%2024c0-8%207-12%2019-12%22%2F%3E%3C%2Fsvg%3E");
+  --art-doc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%2228%22%20height%3D%2236%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M17%2016h14M17%2024h14M17%2032h9%22%2F%3E%3C%2Fsvg%3E");
+  --art-terminal: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2238%22%20height%3D%2230%22%20rx%3D%225%22%2F%3E%3Cpath%20d%3D%22M5%2017h38M12%2023l6%205-6%205M23%2033h12%22%2F%3E%3C%2Fsvg%3E");
+  --art-book: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24%2011C17%206%209%207%204%209v29c7-3%2014-2%2020%203%206-5%2013-6%2020-3V9c-5-2-13-3-20%202v30%22%2F%3E%3C%2Fsvg%3E");
+  --art-edit: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%208h24v12M7%208v32h32V25M16%2032l2-8L36%206l6%206-18%2018-8%202zM32%2010l6%206%22%2F%3E%3C%2Fsvg%3E");
+  --art-chat: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%208h34v24H20L10%2040v-8H7z%22%2F%3E%3Cpath%20d%3D%22M15%2016h18M15%2023h12%22%2F%3E%3C%2Fsvg%3E");
+  --art-spark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24%205l5%2012%2013%204-13%205-5%2013-5-13-13-5%2013-4zM38%204v8M34%208h8M6%2037v8M2%2041h8%22%2F%3E%3C%2Fsvg%3E");
+  --art-model: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2012l16-7%2016%207v24l-16%207-16-7zM8%2012l16%207%2016-7M24%2019v24M16%2016l16-7%22%2F%3E%3C%2Fsvg%3E");
+  --art-folder: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h16l5%205h19v22H4z%22%2F%3E%3Cpath%20d%3D%22M4%2017h40M11%2027h26M11%2033h18%22%2F%3E%3C%2Fsvg%3E");
+  --art-cloud: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2036h24a9%209%200%20001-18%2013%2013%200%2000-24-3A11%2011%200%200012%2036z%22%2F%3E%3Cpath%20d%3D%22M19%2028l5-5%205%205M24%2023v15%22%2F%3E%3C%2Fsvg%3E");
+  --art-chart: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2040h36M9%2035V24h8v11M21%2035V17h8v18M33%2035V9h8v26%22%2F%3E%3Cpath%20d%3D%22M7%2017l12-8%209%203L40%205%22%2F%3E%3C%2Fsvg%3E");
+  --art-bell: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2032h24l-4-6V17a8%208%200%2000-16%200v9zM20%2037a4%204%200%20008%200M24%205v4%22%2F%3E%3C%2Fsvg%3E");
+  --art-grid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%2238%22%20height%3D%2234%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M5%2015h38M26%2015v26M12%2022h8M12%2030h8M32%2022h5M32%2030h5%22%2F%3E%3C%2Fsvg%3E");
+  --art-globe: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2218%22%2F%3E%3Cpath%20d%3D%22M6%2024h36M24%206c10%2010%2010%2026%200%2036M24%206c-10%2010-10%2026%200%2036M10%2015h28M10%2033h28%22%2F%3E%3C%2Fsvg%3E");
+}
+#dev .service-card { --tile-art:var(--art-terminal); }
+#notes .service-card { --tile-art:var(--art-book); }
+#ai .service-card { --tile-art:var(--art-spark); }
+#files .service-card { --tile-art:var(--art-folder); }
+#finance .service-card { --tile-art:var(--art-chart); }
+#utilities .service-card { --tile-art:var(--art-grid); }
+
+[data-keywords^="n8n"] { --tile-art:var(--art-network); --group-color:#7c8cff; }
+[data-keywords^="Forgejo"] { --tile-art:var(--art-branch); --group-color:#aaa0f8; }
+[data-keywords^="AFFiNE"] { --tile-art:var(--art-doc); --group-color:#4dd6c0; }
+#notes [data-keywords^="Docmost"], #dev [data-keywords^="MkDocs"] { --tile-art:var(--art-doc); }
+#notes [data-keywords^="Etherpad"], #notes [data-keywords^="Todozi"] { --tile-art:var(--art-edit); }
+#ai [data-keywords^="SillyTavern"], #ai [data-keywords^="Open WebUI"] { --tile-art:var(--art-chat); }
+#ai [data-keywords^="Kobold"] { --tile-art:var(--art-model); }
+#files [data-keywords^="OpenCloud"], #files [data-keywords^="ownCloud"], #files [data-keywords^="Cloudreve"] { --tile-art:var(--art-cloud); }
+#utilities [data-keywords^="ntfy"] { --tile-art:var(--art-bell); }
+#utilities [data-keywords^="Website"] { --tile-art:var(--art-globe); }
+
+[data-service-card] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-service-card]::before,
+[data-service-card]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-service-card]::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--group-color, var(--accent)) 24%, transparent), transparent 72%),
+    linear-gradient(145deg, transparent 36%, color-mix(in srgb, var(--group-color, var(--accent)) 7%, transparent));
+}
+[data-service-card]::after {
+  right: 0.6rem;
+  bottom: 0.4rem;
+  width: 86px;
+  height: 86px;
+  background: var(--group-color, var(--accent));
+  opacity: 0.18;
+  -webkit-mask: var(--tile-art) center / contain no-repeat;
+  mask: var(--tile-art) center / contain no-repeat;
+}
+[data-service-card] > * { position: relative; z-index: 1; }
+.pinned-grid [data-service-card]::after {
+  width: min(46%, 145px);
+  height: 120px;
+  right: 1.25rem;
+  bottom: 0.75rem;
+  opacity: 0.19;
+}
+[data-service-card]:hover::after { opacity: 0.25; }
+:root[data-theme="light"] [data-service-card]::before { opacity: 0.65; }
+:root[data-theme="light"] [data-service-card]::after { opacity: 0.15; }
+.service-unlinked::after { opacity: 0.11; }
+@media (max-width: 560px) {
+  .pinned-grid [data-service-card]::after { width: 108px; height: 100px; }
+}
