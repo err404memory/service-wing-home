@@ -121,7 +121,7 @@ async function checkService(card) {
       await probeService(url, 'no-cors');
       setServiceStatus(card, 'uncertain', 'Response · unverified');
     } catch {
-      setServiceStatus(card, 'uncertain', 'Could not reach');
+      setServiceStatus(card, 'uncertain', 'Unable to verify');
     }
   }
 }
@@ -144,7 +144,10 @@ if (checkLinks && statusSummary) {
       }));
     } finally {
       checkLinks.disabled = false;
-      statusSummary.textContent = 'Last checked ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + '. Unverified results may be blocked by browser or authentication rules.';
+      const verified = links.filter(card => ['ok', 'protected', 'error'].includes(card.querySelector('.service-status').dataset.state)).length;
+      const time = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+      statusSummary.textContent = 'Last checked ' + time + ' · ' + verified + ' of ' + links.length + ' HTTP statuses verified. ' +
+        (verified === 0 ? 'This browser could not verify link health; these services are not necessarily offline.' : 'Unverified results may be blocked by browser or authentication rules.');
     }
   });
 }
