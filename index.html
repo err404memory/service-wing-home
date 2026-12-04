@@ -35,6 +35,10 @@
           <span class="category-dot"></span>
           <span class="category-name">Notes &amp; Knowledge</span>
         </div>
+        <div class="category" style="--cat-color: #b5a0ff;">
+          <span class="category-dot"></span>
+          <span class="category-name">Sharing &amp; Releases</span>
+        </div>
         <div class="category" style="--cat-color: #ff9c6b;">
           <span class="category-dot"></span>
           <span class="category-name">Finance</span>
@@ -44,9 +48,9 @@
       <p class="sidebar-footer">err404memory &middot; deployed from <code>main</code></p>
     </aside>
 
-    <!-- MAIN: bento grid. Tile size signals how often you actually use
-         the thing — not alphabetical, not by category. -->
-    <main class="bento">
+    <main class="dashboard" aria-label="Service Wing dashboard">
+      <!-- Quick access: active services retain their original priority. -->
+      <section class="bento" aria-label="Active services">
 
       <a class="tile tile-hero" href="https://n8n.err404memory.com">
         <div class="tile-top">
@@ -74,6 +78,27 @@
           <div class="tile-desc">Docs &amp; blocks</div>
         </div>
       </a>
+
+      </section>
+
+      <section class="share-panel" aria-labelledby="share-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">// sharing &amp; releases</p>
+            <h2 id="share-heading">Private sharing</h2>
+          </div>
+          <span class="private-badge"><span aria-hidden="true"></span> Tailnet only</span>
+        </div>
+        <iframe
+          title="Share overview"
+          src="https://nova.squirrel-fir.ts.net:8460/"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          class="share-frame"></iframe>
+        <p class="share-note">The live overview is available on your Tailscale devices. <a href="https://share.ghostyashes.com/">Open Share portal <span aria-hidden="true">↗</span></a></p>
+      </section>
+
+      <section class="bento bento-secondary" aria-label="Coming soon">
 
       <a class="tile tile-stub" href="#" aria-disabled="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l4 6h-2.5l3.5 5h-3v4h-4v-4h-3l3.5-5H8z"/></svg>
@@ -104,6 +129,7 @@
         <span class="tile-annotation">what's next?</span>
       </a>
 
+      </section>
     </main>
 
   </div>
