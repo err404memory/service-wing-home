@@ -647,3 +647,8 @@ a.service-card:hover {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Leave a clear lane for the fixed theme control on wide screens. */
+@media (min-width: 1101px) {
+  .directory-controls > .section-heading { padding-right: 3.75rem; }
+}
